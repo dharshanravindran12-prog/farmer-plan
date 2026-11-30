@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmerFirst – From Our Farms to Your Hands</title>
+<meta name="description" content="FarmerFirst is a farmer-to-buyer agricultural marketplace. Giving farmers the freedom to sell directly and buyers the opportunity to purchase fresh agricultural products at fair prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1b4332;
+  --green-soft:#e8f4eb;
+  --accent:#9b4500;
+  --pink:#ef5da8;
+  --bg:#faf9f6;
+  --ink:#1a1c1a;
+  --ink-2:#464745;
+  --ink-3:#5e5f5d;
+  --line:#c1c8c2;
+  --font-head:'Red Hat Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+h1,h2,h3,p{margin:0}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:96px}
+
+/* Typography helpers */
+.eyebrow{font-family:var(--font-head);font-weight:600;font-size:13px;line-height:18px;letter-spacing:.65px;text-transform:uppercase}
+.h2{font-family:var(--font-head);font-weight:700;font-size:36px;line-height:44px;letter-spacing:-.5px;color:var(--green)}
+.lead{font-family:var(--font-body);font-size:18px;line-height:28px;color:var(--ink-2)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-family:var(--font-head);font-weight:600;font-size:15px;line-height:20px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;min-height:44px;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,.faq-q:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff;padding:14px 32px}
+.btn-primary:hover{background:#823a00}
+.btn-outline{background:#fff;color:var(--green);border-color:var(--line);padding:15px 33px}
+.btn-ghost{background:transparent;color:var(--green);padding:10px 16px}
+.btn-ghost:hover{background:var(--green-soft)}
+.btn svg{flex:none}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.95);border-bottom:1px solid var(--pink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.header-inner{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;border-radius:12px}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.brand-name{font-family:var(--font-head);font-weight:600;font-size:18px;line-height:26px;color:var(--green)}
+.nav-panel{display:contents}
+.primary-nav{display:flex;gap:24px;align-items:center}
+.primary-nav a{font-family:var(--font-body);font-weight:600;font-size:16px;line-height:24px;color:var(--ink-2);transition:color .15s}
+.primary-nav a:hover,.primary-nav a.active{color:var(--ink)}
+.auth{display:flex;gap:8px;align-items:center}
+.auth .btn-primary{padding:14px 24px}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center;color:var(--green)}
+
+/* Hero */
+.hero{padding-top:64px}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:48px}
+.hero-grid{min-height:510px;align-items:center}
+.hero-left{grid-column:1 / span 7;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);border:1px solid var(--pink);border-radius:9999px;padding:7px 17px;color:var(--green)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+.hero-copy{display:flex;flex-direction:column;gap:16px;width:100%}
+.hero h1{font-family:var(--font-head);font-weight:700;font-size:48px;line-height:54px;letter-spacing:-.8px;color:var(--green)}
+.hero-sub{font-family:var(--font-head);font-weight:600;font-size:18px;line-height:26px;color:var(--ink);max-width:793px}
+.hero-body{font-size:18px;line-height:28px;color:var(--ink-2);max-width:779px}
+.hero-actions{display:flex;gap:16px;align-items:center;padding-top:4px;flex-wrap:wrap}
+.hero-note{padding-top:4px;font-family:var(--font-head);font-weight:600;font-size:13px;line-height:18px;letter-spacing:.4px;color:var(--ink-3)}
+.hero-right{grid-column:8 / span 5;background:var(--green-soft);border:1px solid var(--pink);border-radius:24px;padding:9px;display:flex;flex-direction:column;gap:8px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.05))}
+.photo{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;width:100%}
+.photo img{position:absolute;left:5.635%;top:-39.9%;width:49.43%;height:145.5%;object-fit:cover;max-width:none}
+.photo-text{position:absolute;left:67.26%;top:28.3%;width:31.9%;font-family:'Inter',var(--font-body);font-weight:900;font-size:14px;line-height:normal;color:#000;white-space:pre}
+.photo-card{background:#fff;border:1px solid var(--pink);border-radius:16px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.photo-card .left{display:flex;align-items:center;gap:8px}
+.icon-tile{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;flex:none;color:var(--green)}
+.pc-title{font-family:var(--font-head);font-weight:600;font-size:16px;line-height:24px;color:var(--green)}
+.pc-sub{font-size:14px;line-height:20px;color:var(--ink-2)}
+
+/* Layout of sections */
+main{padding-bottom:96px}
+main>section{margin-top:96px}
+main>section.hero{margin-top:0}
+
+/* Achievement + Reviews (full-bleed white bands) */
+.band{background:#fff;border-top:1px solid var(--pink);border-bottom:1px solid var(--pink);padding:97px 0}
+.band .container{display:flex;flex-direction:column;gap:32px}
+.sec-head{max-width:672px;display:flex;flex-direction:column;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat{background:var(--bg);border:1px solid var(--pink);border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:16px}
+.stat .icon-tile{width:44px;height:44px}
+.stat-num{font-family:var(--font-head);font-weight:700;font-size:48px;line-height:54px;letter-spacing:-.8px;color:var(--green)}
+.stat-label{font-weight:600;font-size:16px;line-height:24px;color:var(--ink-2)}
+.band-foot{font-size:16px;line-height:26px;color:var(--ink-3)}
+
+/* Lead form */
+.join-grid{align-items:start}
+.join-left{grid-column:1 / span 5;display:flex;flex-direction:column;gap:24px}
+.join-left .h2{margin-bottom:0}
+.join-copy{display:flex;flex-direction:column;gap:16px}
+.perks{background:#fff;border:1px solid var(--pink);border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:8px}
+.perk{display:flex;gap:8px;align-items:center;font-size:16px;line-height:26px;color:var(--ink)}
+.perk svg{flex:none;color:var(--green)}
+.form-card{grid-column:6 / span 7;background:#fff;border:1px solid var(--pink);border-radius:24px;padding:33px;display:flex;flex-direction:column;gap:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.05))}
+.form-card header{border-bottom:1px solid var(--pink);padding-bottom:17px}
+.form-card h3{font-family:var(--font-head);font-weight:700;font-size:28px;line-height:34px;letter-spacing:-.3px;color:var(--green)}
+form{display:flex;flex-direction:column;gap:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1 / -1}
+.field label{font-family:var(--font-head);font-weight:600;font-size:13px;line-height:18px;letter-spacing:.4px;color:var(--ink)}
+.field input{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 17px;font-family:var(--font-body);font-size:16px;line-height:normal;color:var(--ink);min-height:52px;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:var(--ink-3);opacity:1}
+.field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,67,50,.15)}
+.field input[aria-invalid="true"]{border-color:#b3261e}
+.err{font-size:13px;line-height:18px;color:#b3261e;min-height:0}
+.submit{display:flex;flex-direction:column;gap:8px}
+.submit .btn{width:100%;padding:14px 24px;border:0}
+.submit .btn[disabled]{opacity:.75;cursor:not-allowed;transform:none}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
+.is-loading .spinner{display:block}
+.is-loading .btn-arrow{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.safe{text-align:center;font-size:14px;line-height:20px;color:var(--ink-3)}
+.status{display:none;border-radius:12px;padding:12px 16px;font-size:15px;line-height:22px;text-align:center}
+.status.show{display:block}
+.status.ok{background:var(--green-soft);border:1px solid var(--green);color:var(--green)}
+.status.bad{background:#fdecea;border:1px solid #b3261e;color:#8c1d18}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.review{background:var(--bg);border:1px solid var(--pink);border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:24px}
+.review .body{display:flex;flex-direction:column;gap:16px}
+.stars{display:flex;gap:4px}
+.stars svg{width:18px;height:18px;color:var(--accent)}
+.review blockquote{margin:0;font-size:16px;line-height:26px;color:var(--ink)}
+.review footer{margin-top:auto;border-top:1px solid var(--pink);padding-top:17px;display:flex;gap:8px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;border:1px solid var(--pink);flex:none;background:#fff}
+.who{font-family:var(--font-head);font-weight:600;font-size:16px;line-height:24px;color:var(--green)}
+.role{font-size:14px;line-height:20px;color:var(--ink-2)}
+
+/* FAQ */
+.faq{max-width:896px;margin-left:auto;margin-right:auto;padding:0 24px;width:100%}
+.faq-head{text-align:center;display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.faq-list{display:flex;flex-direction:column;gap:16px}
+.faq-item{background:#fff;border:1px solid var(--pink);border-radius:16px;overflow:hidden}
+.faq-item.open{border-color:var(--green)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--font-head);font-weight:600;font-size:18px;line-height:26px;color:var(--green);border-radius:16px}
+.faq-q svg{flex:none;transition:transform .25s ease;color:var(--green)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 24px 24px;font-size:16px;line-height:26px;color:var(--ink-2);max-width:846px}
+
+/* Footer */
+.site-footer{background:var(--green);padding:64px 0 32px;color:#fff}
+.site-footer .container{display:flex;flex-direction:column;gap:48px}
+.foot-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:32px}
+.foot-brand{grid-column:1 / span 5;display:flex;flex-direction:column;gap:16px}
+.foot-logo{font-family:var(--font-head);font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.2px}
+.foot-brand p{font-size:16px;line-height:26px;color:var(--green-soft);max-width:693px}
+.foot-col{display:flex;flex-direction:column;gap:8px}
+.foot-links{grid-column:6 / span 3}
+.foot-access{grid-column:9 / span 4;gap:16px}
+.foot-h{font-family:var(--font-head);font-weight:600;font-size:13px;line-height:18px;letter-spacing:.65px;text-transform:uppercase}
+.foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.foot-col li a{display:block;padding:3px 0 1px;font-size:14px;line-height:20px;color:var(--green-soft);transition:color .15s}
+.foot-col li a:hover{color:#fff}
+.foot-btns{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{font-family:var(--font-head);font-weight:600;font-size:13px;line-height:18px;letter-spacing:.4px;color:#fff;background:#274e3d;border:1px solid #3f6653;border-radius:12px;padding:11px 17px;display:inline-flex;align-items:center;min-height:40px;transition:background-color .15s}
+.fbtn:hover{background:#2f5c49}
+.fbtn.reg{background:var(--accent);border-color:var(--accent);padding:10px 16px}
+.fbtn.reg:hover{background:#823a00}
+.foot-bottom{border-top:1px solid #3f6653;padding-top:25px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.2px;color:var(--green-soft)}
+
+.br-lg{display:inline}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Laptop / small desktop ---------- */
+@media (max-width:1180px){
+  .primary-nav{gap:18px}
+  .auth .btn-ghost{padding:10px 10px}
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1024px){
+  .br-lg{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-panel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--pink);padding:16px 24px 24px;flex-direction:column;gap:16px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav-panel.open{display:flex}
+  .primary-nav{flex-direction:column;align-items:stretch;gap:0}
+  .primary-nav a{padding:12px 4px;border-bottom:1px solid rgba(239,93,168,.35)}
+  .auth{flex-direction:column;align-items:stretch}
+  .auth .btn{width:100%}
+  .hero{padding-top:40px}
+  .hero-grid{row-gap:40px;min-height:0}
+  .hero-left,.hero-right{grid-column:1 / -1}
+  .hero-right{max-width:640px;width:100%;justify-self:center}
+  .hero h1{font-size:40px;line-height:46px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .join-grid{row-gap:40px}
+  .join-left,.form-card{grid-column:1 / -1}
+  .reviews{grid-template-columns:1fr}
+  .foot-brand{grid-column:1 / -1}
+  .foot-links{grid-column:1 / span 6}
+  .foot-access{grid-column:7 / span 6}
+  .sec-head{max-width:100%}
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width:640px){
+  .container{padding:0 16px}
+  .header-inner{height:72px}
+  .hero{padding-top:28px}
+  main>section{margin-top:64px}
+  main{padding-bottom:64px}
+  .band{padding:64px 0}
+  .hero h1{font-size:32px;line-height:38px;letter-spacing:-.5px}
+  .hero-sub,.hero-body,.lead{font-size:16px;line-height:26px}
+  .hero-actions{width:100%}
+  .hero-actions .btn{width:100%}
+  .h2{font-size:28px;line-height:34px}
+  .stats{grid-template-columns:1fr}
+  .stat-num{font-size:40px;line-height:46px}
+  .form-card{padding:20px;border-radius:20px}
+  .form-card h3{font-size:24px;line-height:30px}
+  .row{grid-template-columns:1fr}
+  .perk{align-items:flex-start}
+  .perk svg{margin-top:3px}
+  .faq{padding:0 16px}
+  .faq-q{font-size:16px;line-height:24px;padding:18px}
+  .faq-a p{padding:0 18px 18px;font-size:15px}
+  .foot-links,.foot-access{grid-column:1 / -1}
+  .photo-text{font-size:11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="FarmerFirst home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+      <span class="brand-name">FarmerFirst</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <div class="nav-panel" id="navPanel">
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#top" class="active" data-spy="top">Home</a>
+        <a href="#impact" data-spy="impact">Impact</a>
+        <a href="#join" data-spy="join">Join</a>
+        <a href="#reviews" data-spy="reviews">Reviews</a>
+        <a href="#faq" data-spy="faq">FAQ</a>
+      </nav>
+      <div class="auth">
+        <a href="#join" class="btn btn-ghost" data-action="seller-login">Seller Login</a>
+        <a href="#join" class="btn btn-ghost" data-action="buyer-login">Buyer Login</a>
+        <a href="#join" class="btn btn-primary" data-action="register">Register Now</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== SECTION 1: HERO ===================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container grid12 hero-grid">
+    <div class="hero-left">
+      <span class="pill eyebrow"><i></i>FARMER FIRST. ALWAYS.</span>
+      <div class="hero-copy">
+        <h1 id="hero-title">From Our Farms to Your<br class="br-lg"> Hands. No Middlemen.<br class="br-lg"> No Unfair Prices.</h1>
+        <p class="hero-sub">Giving farmers the freedom to sell directly and buyers the opportunity to<br class="br-lg"> purchase fresh agricultural products at fair prices.</p>
+        <p class="hero-body">For too long, farmers have worked hard only to receive less than their produce<br class="br-lg"> deserves. We’re changing that. Our platform brings farmers and buyers together,<br class="br-lg"> making agricultural trading simpler, fairer and more transparent.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary" data-action="sell">Sell Your Products
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#impact" class="btn btn-outline" data-action="explore">Explore Products</a>
+      </div>
+      <p class="hero-note">Supporting farmers. Connecting buyers. Making every harvest count.</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo" role="img" aria-label="Farmer holding freshly harvested produce in morning sunlight">
+        <!-- Save the Figma hero photo as assets/hero-farmer.png for a permanent local copy.
+             Until then it falls back to the temporary Figma asset URL (expires ~7 days after export). -->
+        <img id="heroImg" alt="" src="assets/hero-farmer.png" data-fallback="https://www.figma.com/api/mcp/asset/df7586aa-74d3-4a31-9f13-c6633ca6a760.png">
+        <div class="photo-text">Behind every meal
+           is a
+farmer's hard work</div>
+      </div>
+      <div class="photo-card">
+        <div class="left">
+          <span class="icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Direct Farm Trade</div>
+            <div class="pc-sub">Fair pricing • Fresh harvest</div>
+          </div>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 2: ACHIEVEMENT ===================== -->
+<section class="band" id="impact" aria-labelledby="impact-title">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2" id="impact-title">Together, We’re Growing<br class="br-lg"> Something Bigger.</h2>
+      <p class="lead">Every farmer deserves a fair opportunity. Every buyer deserves quality produce.<br class="br-lg"> We’re building a marketplace that makes both possible.</p>
+    </div>
+    <div class="stats">
+      <article class="stat">
+        <span class="icon-tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div><div class="stat-num">[XXX]+</div><div class="stat-label">Farmers Connected</div></div>
+      </article>
+      <article class="stat">
+        <span class="icon-tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <div><div class="stat-num">[XXX]+</div><div class="stat-label">Buyers Registered</div></div>
+      </article>
+      <article class="stat">
+        <span class="icon-tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+        <div><div class="stat-num">[XXX]+</div><div class="stat-label">Agricultural Products Listed</div></div>
+      </article>
+      <article class="stat">
+        <span class="icon-tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+        <div><div class="stat-num">[XXX]+</div><div class="stat-label">Successful Transactions</div></div>
+      </article>
+    </div>
+    <p class="band-foot">Behind every number is a farmer reaching a new customer and a buyer finding fresh produce at a fair price.</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3: LEAD FORM ===================== -->
+<section id="join" aria-labelledby="join-title">
+  <div class="container grid12 join-grid">
+    <div class="join-left">
+      <span class="pill eyebrow" style="align-self:flex-start">BE PART OF THE CHANGE</span>
+      <div class="join-copy">
+        <h2 class="h2" id="join-title">Your Harvest Deserves<br class="br-lg"> a Better Market.</h2>
+        <p class="lead">Whether you’re a farmer looking to sell your produce or a<br class="br-lg"> buyer searching for fresh agricultural products, there’s a<br class="br-lg"> place for you here. Join our growing community and<br class="br-lg"> experience a simpler way to trade.</p>
+      </div>
+      <div class="perks">
+        <div class="perk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Direct connection with zero middleman fees</div>
+        <div class="perk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Farmers set their own expected selling prices</div>
+        <div class="perk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Open to small-scale farmers, wholesalers &amp; retailers</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <header><h3>Let’s Get You Started!</h3></header>
+
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100">
+            <span class="err" id="nameErr" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="Enter your mobile number" autocomplete="tel" required maxlength="20">
+            <span class="err" id="phoneErr" role="alert"></span>
+          </div>
+          <div class="field full">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" inputmode="email" placeholder="Enter your email address" autocomplete="email" required maxlength="254">
+            <span class="err" id="emailErr" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="submit">
+          <button class="btn btn-primary" id="submitBtn" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submitLabel">Join the Marketplace</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+          <p class="safe">Your information is safe with us. Let’s build a better agricultural marketplace together.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4: REVIEWS ===================== -->
+<section class="band" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow" style="color:var(--accent)">REAL PEOPLE. REAL EXPERIENCES.</p>
+      <h2 class="h2" id="reviews-title">Good Things Grow When We Connect.</h2>
+      <p class="lead">Behind every successful transaction is a farmer and a buyer who found exactly<br class="br-lg"> what they were looking for. Here’s what our community has to say.</p>
+    </div>
+    <div class="reviews">
+      <article class="review">
+        <div class="body">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <blockquote>“Earlier, finding the right buyers for my products was difficult. I had to depend on others to sell my harvest. A direct connection with buyers gives me more control over my business.”</blockquote>
+        </div>
+        <footer><span class="avatar" role="img" aria-label="Farmer portrait placeholder"></span><div><div class="who">[Farmer Name]</div><div class="role">Farmer</div></div></footer>
+      </article>
+
+      <article class="review">
+        <div class="body">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <blockquote>“Finding fresh agricultural products directly from farmers makes a real difference. I can connect with sellers, understand the products and discuss prices directly.”</blockquote>
+        </div>
+        <footer><span class="avatar" role="img" aria-label="Buyer portrait placeholder"></span><div><div class="who">[Buyer Name]</div><div class="role">Customer</div></div></footer>
+      </article>
+
+      <article class="review">
+        <div class="body">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <blockquote>“Getting a fair opportunity to sell my produce is important to me. This platform gives farmers another way to reach customers without depending entirely on middlemen.”</blockquote>
+        </div>
+        <footer><span class="avatar" role="img" aria-label="Agricultural producer portrait placeholder"></span><div><div class="who">[Farmer Name]</div><div class="role">Agricultural Producer</div></div></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5: FAQ ===================== -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <h2 class="h2" id="faq-title">Got Questions? We’ve Got Answers.</h2>
+    <p class="lead">New to the platform? Don’t worry. Here are some answers to help you get started.</p>
+  </div>
+
+  <div class="faq-list">
+    <!-- NOTE: Figma only contains answer text for the first question. The other answer panels are
+         intentionally left empty so no copy is invented. Paste the approved answer inside each <p>. -->
+    <div class="faq-item open">
+      <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">What is this platform?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>It’s an online agricultural marketplace that connects farmers directly with buyers. Farmers can list their products, while buyers can explore available produce and contact sellers.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Who can register on this platform?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">How can farmers sell their products?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">What products can I sell or purchase?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">How do buyers contact farmers?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Can farmers decide their own prices?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Is there a separate login for farmers and buyers?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">Does the platform handle delivery?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p></p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">Is registration available for small-scale farmers?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9"><div><p></p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo">FarmerFirst</div>
+        <p>Supporting farmers. Connecting buyers. Making every harvest<br class="br-lg"> count through direct, transparent agricultural trade.</p>
+      </div>
+      <div class="foot-col foot-links">
+        <h3 class="foot-h">MARKETPLACE</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#join">Join the Platform</a></li>
+          <li><a href="#reviews">Community Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-access">
+        <h3 class="foot-h">ACCOUNT ACCESS</h3>
+        <div class="foot-btns">
+          <a href="#join" class="fbtn" data-action="seller-login">Seller Login</a>
+          <a href="#join" class="fbtn" data-action="buyer-login">Buyer Login</a>
+          <a href="#join" class="fbtn reg" data-action="register">Register Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 FarmerFirst Marketplace. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURATION
+   ============================================================ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynh1MRJoPIMAi3LiKym59AhN1-FDwaDNH76jV3i67U4vzepMii8yGi_X6TxRWme9d-/exec";
+
+// Cashfree payment page. No ₹1 audit button exists in the Figma design, so nothing is wired yet.
+// To use it, add the attribute data-payment to the button that should open it (e.g. <a href="#" data-payment>).
+const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+// Optional: set real login / registration pages. While empty, these buttons scroll to the join form.
+const LINKS = {
+  "seller-login": "",
+  "buyer-login": "",
+  "register": ""
+};
+
+/* ============================================================
+   HERO IMAGE FALLBACK (local file first, then Figma asset URL)
+   ============================================================ */
+(function(){
+  const img = document.getElementById("heroImg");
+  img.addEventListener("error", function onErr(){
+    const fb = img.getAttribute("data-fallback");
+    if (fb && img.src.indexOf(fb) === -1) { img.src = fb; } else { img.removeEventListener("error", onErr); }
+  });
+})();
+
+/* ============================================================
+   MOBILE NAVIGATION
+   ============================================================ */
+(function(){
+  const toggle = document.getElementById("navToggle");
+  const panel = document.getElementById("navPanel");
+  function setOpen(open){
+    panel.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  panel.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 1024) setOpen(false); });
+})();
+
+/* ============================================================
+   SELLER / BUYER / REGISTER / EXPLORE BUTTONS + PAYMENT HOOK
+   ============================================================ */
+document.addEventListener("click", function(e){
+  const pay = e.target.closest("[data-payment]");
+  if (pay) {
+    e.preventDefault();
+    window.open(PAYMENT_URL, "_blank", "noopener");
+    return;
+  }
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const url = LINKS[el.getAttribute("data-action")];
+  if (url) {
+    e.preventDefault();
+    window.location.href = url;
+  } else if (el.getAttribute("href") === "#join") {
+    setTimeout(() => { const n = document.getElementById("name"); if (n) n.focus({preventScroll:true}); }, 600);
+  }
+});
+
+/* ============================================================
+   ACTIVE NAV LINK ON SCROLL
+   ============================================================ */
+(function(){
+  const links = Array.from(document.querySelectorAll(".primary-nav a[data-spy]"));
+  const ids = ["top","impact","join","reviews","faq"];
+  function update(){
+    let current = "top";
+    const y = window.scrollY + 140;
+    ids.forEach(id => {
+      const el = id === "top" ? document.body : document.getElementById(id);
+      if (el && id !== "top" && el.offsetTop <= y) current = id;
+    });
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("data-spy") === current));
+  }
+  window.addEventListener("scroll", update, {passive:true});
+  update();
+})();
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+document.querySelectorAll(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faq-item");
+    const open = !item.classList.contains("open");
+    item.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+});
+
+/* ============================================================
+   LEAD FORM -> GOOGLE SHEETS (Apps Script, GET + no-cors)
+   ============================================================ */
+const form = document.getElementById("leadForm");
+const submitBtn = document.getElementById("submitBtn");
+const submitLabel = document.getElementById("submitLabel");
+const statusBox = document.getElementById("formStatus");
+const DEFAULT_LABEL = submitLabel.textContent;
+
+function setError(id, msg){
+  const input = document.getElementById(id);
+  document.getElementById(id + "Err").textContent = msg || "";
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+
+function validate(name, email, phone){
+  let ok = true;
+  setError("name", ""); setError("email", ""); setError("phone", "");
+
+  if (name.length < 2) { setError("name", "Please enter your full name."); ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("email", "Please enter a valid email address."); ok = false; }
+  const digits = phone.replace(/\D/g, "");
+  if (!/^[0-9+\-\s()]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+    setError("phone", "Please enter a valid mobile number."); ok = false;
+  }
+  return ok;
+}
+
+function showStatus(type, msg){
+  statusBox.className = "status show " + type;
+  statusBox.textContent = msg;
+}
+
+function setLoading(on){
+  submitBtn.disabled = on;
+  submitBtn.classList.toggle("is-loading", on);
+  submitBtn.setAttribute("aria-busy", String(on));
+  submitLabel.textContent = on ? "Submitting…" : DEFAULT_LABEL;
+}
+
+function showSuccess(){
+  setLoading(false);
+  form.reset();
+  showStatus("ok", "Thank you! Your details have been submitted. We’ll be in touch soon.");
+}
+
+function showError(){
+  setLoading(false);
+  showStatus("bad", "Something went wrong while submitting. Please check your connection and try again.");
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  if (submitBtn.disabled) return;
+
+  const name = form.elements["name"].value.trim();
+  const email = form.elements["email"].value.trim();
+  const phone = form.elements["phone"].value.trim();
+
+  statusBox.className = "status";
+  if (!validate(name, email, phone)) return;
+
+  setLoading(true);
+
+  const url = SCRIPT_URL + "?" + new URLSearchParams({
+    name,
+    email,
+    phone
+  });
+
+  fetch(url, {
+    method: "GET",
+    mode: "no-cors"
+  })
+  .then(() => showSuccess())
+  .catch(() => showError());
+});
+</script>
+</body>
+</html>
